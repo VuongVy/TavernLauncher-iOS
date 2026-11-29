@@ -293,7 +293,10 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
         }
         if (![qpServer isEqualToString:@"none"]) {
             margv[++margc] = [NSString stringWithFormat:@"-Dtaverncraft.quickPlayServer=%@", qpServer].UTF8String;
+            setenv("TAVERN_AUTOLOGIN_HOST", qpServer.UTF8String, 1);
         }
+        const char *ssoTok = getenv("TAVERN_SSO_TOKEN");
+        NSLog(@"[JavaLauncher] QuickPlay=%@ SSO=%s", qpServer, (ssoTok && ssoTok[0] != '\0') ? "YES" : "NO");
     }
     margv[++margc] = [NSString stringWithFormat:@"-Djava.library.path=%@/Frameworks", NSBundle.mainBundle.bundlePath].UTF8String;
     margv[++margc] = [NSString stringWithFormat:@"-Duser.dir=%@", gameDir].UTF8String;
